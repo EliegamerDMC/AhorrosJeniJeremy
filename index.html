@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahorros de Jeni & Jeremy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <section class="screen screen-splash active" id="splashScreen">
+      <div class="splash-gradient"></div>
+      <div class="splash-wave splash-wave-orange"></div>
+      <div class="splash-wave splash-wave-blue"></div>
+
+      <header class="splash-header" id="splashHeader">
+        <h1 class="splash-header-title">Ahorros de Jeni &amp; Jeremy</h1>
+      </header>
+
+      <div class="welcome-block" id="welcomeBlock">
+        <h1 class="welcome-title">
+          <span>Ahorros de</span>
+          <span>Jeni</span>
+          <span>&amp;</span>
+          <span>Jeremy</span>
+        </h1>
+
+        <button class="cta-button hidden" id="openAuthButton" type="button">
+          Registrarse/Iniciar<br>sesion
+        </button>
+      </div>
+
+      <div class="auth-modal hidden" id="authModal">
+        <div class="auth-card">
+          <div class="auth-card-top">
+            <p class="eyebrow">Tu espacio de pareja</p>
+            <button class="ghost-close" id="closeAuthButton" type="button" aria-label="Cerrar">x</button>
+          </div>
+
+          <h2>Entrar o crear cuenta</h2>
+          <p class="auth-helper">
+            Si todavia no agregas Firebase, la app funcionara en modo local para que puedas probar el diseño.
+          </p>
+
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="registerTab" type="button">Registrarse</button>
+            <button class="auth-tab" id="loginTab" type="button">Iniciar sesion</button>
+          </div>
+
+          <form class="auth-form active" id="registerForm">
+            <label>
+              Tu nombre
+              <input id="registerName" name="name" type="text" placeholder="Jeni o Jeremy" required>
+            </label>
+            <label>
+              Correo
+              <input id="registerEmail" name="email" type="email" placeholder="correo@ejemplo.com" required>
+            </label>
+            <label>
+              Contrasena
+              <input id="registerPassword" name="password" type="password" placeholder="Minimo 6 caracteres" minlength="6" required>
+            </label>
+            <label>
+              Perfil principal
+              <select id="registerPartner" name="partner" required>
+                <option value="Jenifer">Jenifer</option>
+                <option value="Jeremy">Jeremy</option>
+              </select>
+            </label>
+            <button class="form-button" type="submit">Crear cuenta</button>
+          </form>
+
+          <form class="auth-form" id="loginForm">
+            <label>
+              Correo
+              <input id="loginEmail" name="email" type="email" placeholder="correo@ejemplo.com" required>
+            </label>
+            <label>
+              Contrasena
+              <input id="loginPassword" name="password" type="password" placeholder="Tu contrasena" required>
+            </label>
+            <button class="form-button" type="submit">Entrar</button>
+          </form>
+
+          <p class="status-message" id="authStatus"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen screen-dashboard" id="dashboardScreen">
+      <div class="dashboard-background">
+        <div class="dashboard-glow dashboard-glow-pink"></div>
+        <div class="dashboard-glow dashboard-glow-gray"></div>
+      </div>
+
+      <div class="dashboard-panel">
+        <header class="top-bar">
+          <button class="mini-button" id="logoutButton" type="button">Volver</button>
+          <h2 class="app-title">Ahorros:</h2>
+          <button class="mini-button accent" id="openEntriesButton" type="button">Entradas de dinero</button>
+        </header>
+
+        <section class="summary-card">
+          <div class="current-user">
+            <span>Bienvenid@</span>
+            <strong id="currentUserName">Pareja</strong>
+          </div>
+
+          <div class="progress-ring" id="progressRing">
+            <div class="progress-inner">
+              <span class="progress-label">Falta</span>
+              <strong id="missingPercent">100%</strong>
+              <small id="missingAmount">S/ 40,000</small>
+            </div>
+          </div>
+
+          <p class="progress-text">Progreso: <span id="progressText">0 / 40000</span></p>
+
+          <div class="totals-grid">
+            <article class="total-card orange-card">
+              <span>Total Jenifer</span>
+              <strong id="jeniTotal">S/ 0</strong>
+            </article>
+            <article class="total-card blue-card">
+              <span>Total Jeremy</span>
+              <strong id="jeremyTotal">S/ 0</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="entry-form-card">
+          <div>
+            <p class="eyebrow">Nuevo aporte</p>
+            <h3>Suma dinero a la meta</h3>
+          </div>
+
+          <form class="entry-form" id="entryForm">
+            <label>
+              Quien aporto
+              <select id="entryContributor" required>
+                <option value="Jenifer">Jenifer</option>
+                <option value="Jeremy">Jeremy</option>
+              </select>
+            </label>
+            <label>
+              Monto
+              <input id="entryAmount" type="number" min="1" step="0.01" placeholder="Ejemplo: 250" required>
+            </label>
+            <label>
+              Nota
+              <input id="entryNote" type="text" maxlength="60" placeholder="Ejemplo: ahorro de la semana">
+            </label>
+            <button class="form-button" type="submit">Guardar aporte</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen screen-entries" id="entriesScreen">
+      <div class="entries-panel">
+        <header class="top-bar">
+          <button class="mini-button" id="backToDashboardButton" type="button">Volver</button>
+          <h2 class="entries-title">Entradas para la meta bb skjdsk:</h2>
+          <div class="spacer"></div>
+        </header>
+
+        <div class="entries-summary">
+          <p>Historial completo de lo que va poniendo cada uno.</p>
+          <strong id="entriesCount">0 movimientos</strong>
+        </div>
+
+        <div class="entries-list" id="entriesList"></div>
+      </div>
+    </section>
+  </div>
+
+  <audio id="backgroundPlayer" preload="auto"></audio>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
